@@ -1,0 +1,43 @@
+In this line:
+command = input().split()
+Here’s what’s happening step by step:
+1️⃣ input()
+input() waits for you to type a line in the console.
+For example, if you type:
+insert 0 3
+input() returns the string:
+"insert 0 3"
+2️⃣ .split()
+.split() splits a string into a list of words, separated by spaces.
+"insert 0 3".split() → ["insert", "0", "3"]
+3️⃣ command = ...
+We store the result in the variable command.
+So now:
+command[0]  # "insert"  → the action
+command[1]  # "0"       → the index (still a string, we convert to int)
+command[2]  # "3"       → the element (string → convert to int)
+✅ Why we do this
+It lets us read any command from input and know what to do.
+Example:
+if command[0] == "insert":
+    index = int(command[1])
+    element = int(command[2])
+    my_list.insert(index, element)
+
+if __name__ == '__main__':
+    # Number of commands (not strictly needed here, but included for style)
+    N = int(input())  
+
+    my_list = []  # initialize empty list
+
+    # Read N commands
+    for _ in range(N):
+        command = input().split()  # split the command
+        action = command[0]
+
+        if action == "insert":
+            index = int(command[1])
+            element = int(command[2])
+            my_list.insert(index, element)
+        elif action == "print":
+            print(my_list)
